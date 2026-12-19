@@ -2,7 +2,17 @@
 
 [![English](https://img.shields.io/badge/English-1F3A5F?style=flat-square)](README.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-9e9e9e?style=flat-square)](README.zh-CN.md)
 
-The State's and the City of Launceston's public address records, reconciled for the teams who join them: 88% agree exactly, and every difference is named.
+The State's and the City of Launceston's public address records, reconciled for the teams who join them: 88% agree exactly, and every difference is named. **Research**: a one-off check on real open data, published as aggregates only.
+
+| | |
+|---|---|
+| **Problem** | In Tasmania, councils assign addresses and pass them to the State, and both publish their own version, but nobody publishes how far the two agree. Anyone who joins them finds out one mismatched address at a time. |
+| **What I built** | A read-only reconciliation pipeline: it takes a fixed snapshot of each side's public data, pairs records only where a council parcel covers a State address point, compares number, street and locality, and sorts every difference into one of seven named categories (using category ideas from the open-source vicmap2osm). Only aggregate tables, a report and maps that pass a publish check leave the project. |
+| **Key choice** | Pair by location, not by ID, because the two sides' property numbers never match; do not decide which side is right, because both may be wrong; and no AI model makes any judgement: fixed rules draft each note and a person approves. |
+| **Results** | Of 36,578 State address points in the Launceston municipality, 88.46% match the council parcel covering them exactly (all of number, street and locality agree) and 4.37% really differ (full run, 22 Nov 2026); another 7.16% differ only in how a unit or number range is written. 609 automated tests pass. |
+| **My part, AI's part** | An AI coding agent (Claude Code) wrote the code. I set the spec and the rules, decided how each result is checked, and accepted or rejected every change. Here, each stage is reviewed by separate AI reviewers that can only read, a stage counts as done only when I accept it, and whether and how finely data is published is my call. |
+| **What went wrong, and limits** | The first closing review found three problems in the already-published tables, including overlapping council parcels counted several times over; all were fixed the same day and tests added. Limits: one council only; the review queue is not yet approved by a person; both sides' geometry appears to come from the same cadastre, so 88% agreement is not two independent measurements agreeing. |
+| **Tools** | Python · DuckDB · Shapely · pytest · Claude Code |
 
 <table>
 <tr>
